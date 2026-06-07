@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровые инструменты в педагогике: Обоснование выбора</title>
+    <style>
+        :root {
+            --bg-color: #f0f7fa;
+            --card-bg: #ffffff;
+            --primary-blue: #4a90e2;
+            --light-blue: #e3f2fd;
+            --accent-blue: #89c2d9;
+            --text-dark: #1d3557;
+            --text-muted: #457b9d;
+            --shadow: 0 8px 24px rgba(74, 144, 226, 0.15);
+            --shadow-hover: 0 12px 32px rgba(74, 144, 226, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 3D Flip Card Styles */
+        .card {
+            background-color: transparent;
+            height: 480px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: left;
+            transition: transform 0.7s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .card.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--card-bg);
+            border: 1px solid var(--light-blue);
+        }
+
+        .card-front {
+            justify-content: space-between;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background-color: var(--light-blue);
+            border: 1px solid var(--accent-blue);
+            overflow-y: auto;
+        }
+
+        /* Typography inside cards */
+        .card-number {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .situation {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .tools-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .tools-list {
+            list-style: none;
+        }
+
+        .tools-list li {
+            background-color: var(--bg-color);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-dark);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .hint {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Back card specific styling */
+        .back-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        .analysis-block {
+            margin-bottom: 20px;
+        }
+
+        .analysis-block h4 {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .analysis-block p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .criterion {
+            display: inline-block;
+            background-color: var(--card-bg);
+            color: var(--primary-blue);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 6px;
+            border: 1px solid var(--accent-blue);
+        }
+
+        /* Scrollbar for back card if content is long */
+        .card-back::-webkit-scrollbar {
+            width: 6px;
+        }
+        .card-back::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .card-back::-webkit-scrollbar-thumb {
+            background-color: var(--accent-blue);
+            border-radius: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                height: 520px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Обоснование выбора цифрового инструмента</h1>
+        <p class="subtitle">Магистратура, 1 курс. Уровень «Оценивание». Нажмите на карточку, чтобы увидеть педагогический разбор вариантов.</p>
+    </header>
+
+    <div class="grid">
+
+        <!-- Карточка 1 -->
+        <div class="card" onclick="this.classList.toggle('is-flipped')">
+            <div class="card-inner">
+                <div class="card-face card-front">
+                    <div>
+                        <div class="card-number">Ситуация 01</div>
+                        <p class="situation">Поточная лекция (150 человек). Необходимо в середине занятия проверить, насколько студенты усвоили сложный теоретический концепт, чтобы при необходимости объяснить его заново. Интернет в аудитории нестабильный, но у большинства есть смартфоны.</p>
+                    </div>
+                    <div>
+                        <div class="tools-title">Инструменты на выбор:</div>
+                        <ul class="tools-list">
+                            <li><strong>А:</strong> Интерактивное облако слов или голосование (Mentimeter, Яндекс.Формы в реальном времени)</li>
+                            <li><strong>Б:</strong> Бумажные «Exit tickets» (билеты на выход) или QR-код на простую форму с отложенной отправкой</li>
+                        </ul>
+                    </div>
+                    <div class="hint">↻ Нажмите, чтобы перевернуть</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="back-title">Педагогический разбор</div>
+                    
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант А</span> Интерактивное голосование</h4>
+                        <p><strong>Преимущество:</strong> Мгновенная визуализация результатов для всей аудитории. Высокая вовлеченность.</p>
+                        <p><strong>Уместно, если:</strong> Дидактическая цель — быстрая коррекция понимания «здесь и сейчас». Техническое ограничение (нестабильный Wi-Fi) может быть критичным и сорвать активность.</p>
+                    </div>
+
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант Б</span> Exit tickets (бумага/отложенная форма)</h4>
+                        <p><strong>Преимущество:</strong> Абсолютная техническая надежность. Дает более вдумчивые, развернутые ответы.</p>
+                        <p><strong>Уместно, если:</strong> Цель — сбор данных для корректировки <em>следующей</em> лекции (отложенная обратная связь). Требует от преподавателя времени на анализ после пары.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="card" onclick="this.classList.toggle('is-flipped')">
+            <div class="card-inner">
+                <div class="card-face card-front">
+                    <div>
+                        <div class="card-number">Ситуация 02</div>
+                        <p class="situation">Студенты пишут курсовые проекты. Необходимо организовать взаимное оценивание (peer review). Главная цель — не выставить оценку, а развить у студентов навык критического анализа чужой работы по заданным критериям.</p>
+                    </div>
+                    <div>
+                        <div class="tools-title">Инструменты на выбор:</div>
+                        <ul class="tools-list">
+                            <li><strong>А:</strong> Совместный редактор с режимом комментариев (Google Docs, Яндекс.Документы)</li>
+                            <li><strong>Б:</strong> Специализированный модуль взаимного оценивания (LMS Workshop, Peergrade)</li>
+                        </ul>
+                    </div>
+                    <div class="hint">↻ Нажмите, чтобы перевернуть</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="back-title">Педагогический разбор</div>
+                    
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант А</span> Совместный редактор</h4>
+                        <p><strong>Преимущество:</strong> Низкий порог входа, привычный интерфейс. Позволяет вести диалог в комментариях (итеративная обратная связь).</p>
+                        <p><strong>Уместно, если:</strong> Важнее процесс обсуждения и доработки текста, чем строгая анонимность. Риск: студенты могут стесняться критиковать одногруппников открыто.</p>
+                    </div>
+
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант Б</span> Модуль взаимного оценивания</h4>
+                        <p><strong>Преимущество:</strong> Структурированность (жесткие критерии и рубрики), возможность двойной слепой анонимности, автоматический расчет калибровки оценок.</p>
+                        <p><strong>Уместно, если:</strong> Цель — объективизация оценки и развитие навыка работы с формализованными критериями. Риск: высокая когнитивная нагрузка на изучение интерфейса.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="card" onclick="this.classList.toggle('is-flipped')">
+            <div class="card-inner">
+                <div class="card-face card-front">
+                    <div>
+                        <div class="card-number">Ситуация 03</div>
+                        <p class="situation">Семестровый групповой проект (4-5 человек). Преподавателю нужно видеть динамику работы и вклад каждого студента, чтобы предотвратить ситуацию, когда все делается в последнюю ночь перед дедлайном.</p>
+                    </div>
+                    <div>
+                        <div class="tools-title">Инструменты на выбор:</div>
+                        <ul class="tools-list">
+                            <li><strong>А:</strong> Канбан-доска (Trello, Kaiten, Яндекс.Трекер)</li>
+                            <li><strong>Б:</strong> Общая таблица с диаграммой Ганта (Excel, Google Sheets)</li>
+                        </ul>
+                    </div>
+                    <div class="hint">↻ Нажмите, чтобы перевернуть</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="back-title">Педагогический разбор</div>
+                    
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант А</span> Канбан-доска</h4>
+                        <p><strong>Преимущество:</strong> Визуальная прозрачность статусов задач («Нужно сделать», «В работе», «Готово»). Легко назначать ответственных. Формирует гибкие навыки (Agile).</p>
+                        <p><strong>Уместно, если:</strong> Проект итеративный, задачи часто меняются. Обратная связь от преподавателя может быть точечной (комментарий к карточке).</p>
+                    </div>
+
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант Б</span> Таблица с диаграммой Ганта</h4>
+                        <p><strong>Преимущество:</strong> Четкая видимость временных рамок, зависимостей между этапами и дедлайнов. Легко экспортировать для строгого отчета.</p>
+                        <p><strong>Уместно, если:</strong> Проект имеет жесткий линейный план (waterfall). Менее вовлекающий визуально, но лучше подходит для административного контроля сроков.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 4 -->
+        <div class="card" onclick="this.classList.toggle('is-flipped')">
+            <div class="card-inner">
+                <div class="card-face card-front">
+                    <div>
+                        <div class="card-number">Ситуация 04</div>
+                        <p class="situation">Перевернутый класс (Flipped Classroom). Студенты должны посмотреть видеолекцию дома перед семинаром. Нужно убедиться, что они это сделали, и выявить главные затруднения до начала очного занятия.</p>
+                    </div>
+                    <div>
+                        <div class="tools-title">Инструменты на выбор:</div>
+                        <ul class="tools-list">
+                            <li><strong>А:</strong> Видео с встроенными интерактивными вопросами (H5P, Edpuzzle)</li>
+                            <li><strong>Б:</strong> Асинхронный форум «Самый непонятный момент» (Muddiest Point) в LMS</li>
+                        </ul>
+                    </div>
+                    <div class="hint">↻ Нажмите, чтобы перевернуть</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="back-title">Педагогический разбор</div>
+                    
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант А</span> Видео с встроенными вопросами</h4>
+                        <p><strong>Преимущество:</strong> Гарантирует просмотр (видео паузится до ответа). Дает мгновенную автоматическую обратную связь студенту (правильно/неправильно).</p>
+                        <p><strong>Уместно, если:</strong> Цель — проверка фактологических знаний и внимания. Не требует времени преподавателя на проверку до семинара.</p>
+                    </div>
+
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант Б</span> Форум «Muddiest Point»</h4>
+                        <p><strong>Преимущество:</strong> Генерирует качественную, а не количественную обратную связь. Студенты видят, что они не одни испытывают трудности (снижение тревожности).</p>
+                        <p><strong>Уместно, если:</strong> Цель — выявить глубокие концептуальные заблуждения, чтобы построить на них проблемный семинар. Требует от преподавателя анализа текста перед занятием.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 5 -->
+        <div class="card" onclick="this.classList.toggle('is-flipped')">
+            <div class="card-inner">
+                <div class="card-face card-front">
+                    <div>
+                        <div class="card-number">Ситуация 05</div>
+                        <p class="situation">Итоговая аттестация по педагогической практике. Необходимо оценить развитие профессиональных компетенций студента за весь семестр, а не только его состояние на конкретный момент.</p>
+                    </div>
+                    <div>
+                        <div class="tools-title">Инструменты на выбор:</div>
+                        <ul class="tools-list">
+                            <li><strong>А:</strong> Цифровое портфолио роста (Notion, Mahara, специализированный e-portfolio)</li>
+                            <li><strong>Б:</strong> Видеозапись одного итогового открытого урока + эссе-саморефлексия по чек-листу</li>
+                        </ul>
+                    </div>
+                    <div class="hint">↻ Нажмите, чтобы перевернуть</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="back-title">Педагогический разбор</div>
+                    
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант А</span> Цифровое портфолио</h4>
+                        <p><strong>Преимущество:</strong> Демонстрирует динамику и траекторию развития. Позволяет включить разнородные артефакты (планы уроков, отзывы учеников, черновики).</p>
+                        <p><strong>Уместно, если:</strong> Дидактическая цель — оценить процесс рефлексии и роста. Техническое ограничение: очень трудоемко для оценивания преподавателем (нужна четкая рубрика).</p>
+                    </div>
+
+                    <div class="analysis-block">
+                        <h4><span class="criterion">Вариант Б</span> Видео одного урока + рефлексия</h4>
+                        <p><strong>Преимущество:</strong> Высокая стандартизация оценивания. Все студенты оцениваются в одинаковых условиях. Легче проверить комиссией.</p>
+                        <p><strong>Уместно, если:</strong> Цель — оценка сформированности конкретных навыков проведения урока «здесь и сейчас». Недостаток: не показывает, как студент исправлял ошибки в течение семестра.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Дополнительная инициализация (на случай, если потребуется расширить функционал)
+        // В данный момент вся логика переворота работает через CSS и inline onclick для максимальной автономности.
+        document.addEventListener('DOMContentLoaded', () => {
+            // Добавляем плавное появление карточек при загрузке
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
